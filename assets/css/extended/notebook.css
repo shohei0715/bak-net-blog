@@ -1,0 +1,183 @@
+/* 実験ノート: 方眼紙・藍インク・蛍光ペン */
+:root {
+    --paper: #f8f9fb;
+    --grid: #e8ecf3;
+    --ink: #1d2433;
+    --pencil: #5a6378;
+    --indigo: #2c4a96;
+    --marker: #ffeb8a;
+
+    --theme: var(--paper);
+    --entry: #ffffff;
+    --primary: var(--ink);
+    --secondary: var(--pencil);
+    --tertiary: #cfd6e3;
+    --content: #262d3d;
+    --code-bg: #eef1f6;
+    --border: var(--grid);
+    --radius: 4px;
+    --main-width: 700px;
+}
+
+:root[data-theme="dark"] {
+    --paper: #151a24;
+    --grid: #1f2633;
+    --ink: #e3e7ef;
+    --pencil: #98a2b6;
+    --indigo: #9db2ec;
+    --marker: rgba(255, 214, 64, 0.28);
+
+    --theme: var(--paper);
+    --entry: #1b2130;
+    --primary: var(--ink);
+    --secondary: var(--pencil);
+    --tertiary: #2c3546;
+    --content: #cdd3df;
+    --code-bg: #232b3b;
+    --code-block-bg: #1b2130;
+    --border: #283142;
+}
+
+body {
+    font-family: "IBM Plex Sans JP", -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-feature-settings: "palt" 0;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+}
+
+.list { background: transparent; }
+
+code, pre, kbd { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+}
+
+/* ヘッダー */
+.nav { border-bottom: 1px solid var(--tertiary); }
+.logo a { font-weight: 700; letter-spacing: 0.02em; }
+#menu a:hover { color: var(--indigo); }
+
+/* 記事一覧: カードをやめて罫線で区切る記録の並び */
+.post-entry {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--tertiary);
+    border-radius: 0;
+    padding: 22px 0 24px;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+.post-entry:active { transform: none; }
+.post-entry .entry-footer { order: -1; margin-bottom: 6px; font-size: 13px; }
+.post-entry .entry-header h2 {
+    font-size: 21px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+.post-entry:hover .entry-header h2 { color: var(--indigo); }
+.post-entry .entry-content { font-size: 14.5px; line-height: 1.8; }
+.pagination { border-top: 1px solid var(--tertiary); padding-top: 20px; }
+
+/* 記事ページ */
+.post-title {
+    font-size: 30px;
+    line-height: 1.45;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+.post-meta { color: var(--pencil); }
+
+.post-content {
+    font-size: 17px;
+    line-height: 1.95;
+    color: var(--content);
+}
+.post-content p, .post-content ul, .post-content ol { margin-bottom: 1.25em; }
+
+.post-content h2 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 2.4em 0 0.8em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
+}
+.post-content h3 {
+    font-size: 19px;
+    margin: 1.9em 0 0.6em;
+    color: var(--ink);
+}
+
+.post-content a {
+    color: var(--indigo);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+.post-content a:hover { text-decoration-thickness: 2px; }
+
+/* 蛍光ペン: 本文の太字 */
+.post-content strong {
+    font-weight: 700;
+    background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.1em;
+}
+.post-content pre strong, .post-content th strong { background: none; padding: 0; }
+
+.post-content blockquote {
+    border-inline-start: 3px solid var(--indigo);
+    background: var(--entry);
+    padding: 10px 16px;
+    margin: 1.5em 0;
+}
+.post-content blockquote p { margin: 0; }
+
+.post-content code {
+    font-size: 0.86em;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: var(--code-bg);
+}
+.post-content .highlight pre, .post-content pre { border-radius: var(--radius); }
+.post-content pre code { font-size: 14px; line-height: 1.65; }
+
+.post-content table { background: var(--entry); }
+.post-content table th { background: var(--code-bg); }
+.post-content table th, .post-content table td { border-color: var(--tertiary); }
+
+.post-content img { border-radius: var(--radius); }
+
+.post-tags a, .paginav { border-color: var(--tertiary); }
+.post-tags a:hover { color: var(--indigo); }
+
+@media (max-width: 600px) {
+    .post-title { font-size: 24px; }
+    .post-content { font-size: 16px; line-height: 1.9; }
+    .post-content h2 { font-size: 20px; }
+}
+
+/* トップ: 空の紹介枠を詰める */
+.home-info.first-entry {
+    min-height: 0;
+    margin: 40px 0 28px;
+}
+.home-info .entry-header h1 { font-size: 34px; letter-spacing: 0.01em; }
+.home-info .entry-content:empty, .home-info .entry-footer:empty { display: none; }
+
+/* 太字の中のコード: 蛍光ペンを途切れさせない */
+.post-content strong code { background: transparent; padding: 0; }
+.post-content strong { padding: 0; }
+
+/* 表: ブロックの余白に背景を塗らず、セルだけに紙の色を置く */
+.post-content table { background: transparent; width: max-content; max-width: 100%; }
+.post-content table td { background: var(--entry); }
+.post-content td strong, .post-content th strong { background: none; padding: 0; }
